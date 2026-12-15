@@ -43,15 +43,17 @@ printOperation(*op);
 }
 }
 
+// УКАЗАТЕЛИ НА ФУНКЦИИ ЧЕРЕЗ TYPEDEF
+typedef int (Comparator)(const BankOperation, const BankOperation*);
+typedef void (Sorter)(BankOperation*, int, Comparator);
+
 // КОМПАРАТОРЫ
-// 1. По возрастанию назначения платежа
 int cmpPurpose(const BankOperation* a, const BankOperation* b) {
 if (a->purpose < b->purpose) return -1;
 if (a->purpose > b->purpose) return 1;
 return 0;
 }
 
-// 2. Счёт по возрастанию, вид по возрастанию, сумма по убыванию
 int cmpAccountTypeSum(const BankOperation* a, const BankOperation* b) {
 if (a->account != b->account) {
 return (a->account < b->account) ? -1 : 1;
@@ -65,9 +67,7 @@ return 0;
 }
 
 // СОРТИРОВКИ
-// 1. Сортировка выбором
-void selectionSort(BankOperation** arr, int n,
-int (cmp)(const BankOperation, const BankOperation*)) {
+void selectionSort(BankOperation** arr, int n, Comparator cmp) {
 for (int i = 0; i < n - 1; ++i) {
 int minIndex = i;
 for (int j = i + 1; j < n; ++j) {
@@ -81,9 +81,7 @@ swap(arr[i], arr[minIndex]);
 }
 }
 
-// 2. Быстрая сортировка
-void quickSort(BankOperation** arr, int n,
-int (cmp)(const BankOperation, const BankOperation*)) {
+void quickSort(BankOperation** arr, int n, Comparator cmp) {
 if (n < 2) return;
 
 int i = 0;
@@ -152,16 +150,8 @@ cin >> cmpChoice;
 if (sortChoice < 1 || sortChoice > 2) sortChoice = 1;
 if (cmpChoice < 1 || cmpChoice > 2) cmpChoice = 1;
 
-void (*sorters[2])(BankOperation**, int,
-    int (*)(const BankOperation*, const BankOperation*)) = {
-    selectionSort,
-    quickSort
-};
-
-int (*comparators[2])(const BankOperation*, const BankOperation*) = {
-    cmpPurpose,
-    cmpAccountTypeSum
-};
+Sorter sorters[2] = { selectionSort, quickSort };
+Comparator comparators[2] = { cmpPurpose, cmpAccountTypeSum };
 
 filtered.clear();
 for (BankOperation& op : data) {
