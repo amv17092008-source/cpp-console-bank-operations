@@ -43,9 +43,9 @@ printOperation(*op);
 }
 }
 
-// УКАЗАТЕЛИ НА ФУНКЦИИ ЧЕРЕЗ TYPEDEF
-typedef int (Comparator)(const BankOperation, const BankOperation*);
-typedef void (Sorter)(BankOperation*, int, Comparator);
+// УКАЗАТЕЛИ НА ФУНКЦИИ
+using Comparator = int (*)(const BankOperation*, const BankOperation*);
+using Sorter = void (*)(BankOperation**, int, Comparator);
 
 // КОМПАРАТОРЫ
 int cmpPurpose(const BankOperation* a, const BankOperation* b) {
@@ -105,7 +105,7 @@ if (i < n) quickSort(arr + i, n - i, cmp);
 
 // MAIN
 int main() {
-SetConsoleOutputCP(65001);
+SetConsoleOutputCP(1251);
 setlocale(LC_ALL, "Russian");
 
 cout << "Группа: 26ПИНЖ" << endl;
