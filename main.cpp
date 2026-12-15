@@ -11,6 +11,14 @@
 
 using namespace std;
 
+bool isIncome(const BankOperation& op) {
+return op.type == "приход";
+}
+
+bool isNovember2021(const BankOperation& op) {
+return op.month == 11 && op.year == 2021;
+}
+
 void printOperation(const BankOperation& op) {
 cout << setfill('0')
 << setw(2) << op.day << "."
@@ -26,6 +34,12 @@ cout << setfill('0')
 << " | " << op.purpose << endl;
 }
 
+void printList(const vector<BankOperation*>& list) {
+for (const BankOperation* op : list) {
+printOperation(*op);
+}
+}
+
 int main() {
 SetConsoleOutputCP(65001);
 setlocale(LC_ALL, "Russian");
@@ -39,9 +53,21 @@ if (!readDataFromFile("data.txt", data)) {
     return 1;
 }
 
-cout << "\nВсе банковские операции:" << endl;
-for (const BankOperation& op : data) {
-    printOperation(op);
+vector<BankOperation*> filtered;
+
+cout << "\n1. Приходные банковские операции:" << endl;
+filtered.clear();
+for (BankOperation& op : data) {
+    if (isIncome(op)) filtered.push_back(&op);
 }
+printList(filtered);
+
+cout << "\n2. Банковские операции за ноябрь 2021 года:" << endl;
+filtered.clear();
+for (BankOperation& op : data) {
+    if (isNovember2021(op)) filtered.push_back(&op);
+}
+printList(filtered);
+
 return 0;
 }
