@@ -30,8 +30,9 @@ int main() {
 SetConsoleOutputCP(65001);
 setlocale(LC_ALL, "Russian");
 
+cout << "Группа: 26ПИНЖ" << endl;
 cout << "Лабораторная №8. Вариант 7: Банковские операции" << endl;
-cout << "Выполнила: Махлаёва Алина, группа 26ПИНЖ" << endl;
+cout << "Выполнила: Махлаёва Алина" << endl;
 
 vector<BankOperation> data;
 if (!readDataFromFile("data.txt", data)) {
